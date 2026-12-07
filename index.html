@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Matters | English Vocabulary Practice</title>
+<style>
+:root {
+  --ink:#243047;
+  --muted:#667085;
+  --bg:#f4f6fb;
+  --card:#fff;
+  --line:#e4e8f0;
+  --accent:#5b62d6;
+  --accent2:#e9eaff;
+  --good:#16794b;
+  --bad:#b54747;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 system-ui,Arial,sans-serif;
+}
+header {
+  background:linear-gradient(120deg,#343b83,#6971dc);
+  color:white;padding:34px 20px;
+}
+.wrap {max-width:1050px;margin:auto;padding:0 18px}
+h1 {font-size:clamp(2rem,5vw,3rem);margin:0}
+header p {color:#e5e7ff;margin:5px 0}
+.eyebrow {text-transform:uppercase;letter-spacing:2px;font-size:12px}
+nav {display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}
+.tab {
+  border:1px solid var(--line);background:white;
+  color:var(--ink);padding:10px 15px;border-radius:999px;
+  font-weight:bold;cursor:pointer
+}
+.tab.active {background:var(--accent);color:white}
+main {padding:10px 0 50px}
+.panel {display:none}
+.panel.active {display:block}
+.intro,.small {color:var(--muted)}
+.card {
+  background:white;border:1px solid var(--line);
+  border-radius:18px;padding:22px;margin:14px 0;
+  box-shadow:0 4px 18px #25315b08
+}
+h2 {font-size:1.45rem;margin:0 0 8px}
+h3 {font-size:1.08rem;margin:0 0 12px}
+.category {margin-top:22px}
+.category h3 {
+  color:#454bb4;border-bottom:1px solid var(--line);
+  padding-bottom:8px
+}
+.grid {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:12px
+}
+.vocab {border:1px solid var(--line);border-radius:13px;padding:14px}
+.vocab strong {display:block}
+.vocab span {color:var(--muted)}
+.pill {
+  display:inline-block;background:var(--accent2);color:#3f45a5;
+  border-radius:99px;padding:3px 9px;font-size:.78rem;font-weight:bold
+}
+.matchgrid {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.choices {display:grid;gap:9px}
+.choice {
+  background:white;border:1px solid var(--line);
+  border-radius:11px;padding:12px;text-align:left;cursor:pointer
+}
+.choice.selected {border:2px solid var(--accent);background:#f0f0ff}
+.choice.correct {border-color:var(--good);background:#eaf7f0}
+.choice.wrong {border-color:var(--bad);background:#fff0f0}
+.question {font-weight:bold;margin:12px 0}
+.answer,textarea {
+  width:100%;padding:11px;border:1px solid #cfd5e2;
+  border-radius:10px;font:inherit
+}
+textarea {min-height:75px;resize:vertical}
+.feedback {min-height:26px;font-weight:bold}
+.good {color:var(--good)}
+.bad {color:var(--bad)}
+.progress {height:8px;background:#eceef5;border-radius:9px;overflow:hidden;margin:12px 0}
+.progress span {display:block;height:100%;background:var(--accent);width:0}
+button.primary {
+  background:var(--accent);color:white;border:0;
+  border-radius:10px;padding:10px 16px;font-weight:bold;cursor:pointer
+}
+button.secondary {
+  background:#f0f1f8;color:var(--ink);border:1px solid var(--line);
+  border-radius:10px;padding:9px 14px;cursor:pointer
+}
+button:disabled {opacity:.5;cursor:not-allowed}
+.row {display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spacer {flex:1}
+.prompt {
+  background:#f8f8ff;border:1px solid #e3e4ff;
+  border-radius:14px;padding:17px;margin:10px 0
+}
+.prompt p {font-size:1.05rem;font-weight:bold;margin:0 0 10px}
+.note {background:#fff4df;border-radius:12px;padding:13px;color:#684c1c}
+@media(max-width:600px) {
+  .matchgrid {grid-template-columns:1fr}
+  .card {padding:16px}
+  .tab {padding:8px 11px;font-size:.9rem}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap">
+<div class="eyebrow">Vocabulary • Speaking • Practice</div>
+<h1>Family Matters</h1>
+<p>Explore family relationships, dynamics, idioms and phrasal verbs.</p>
+<p>Practise your English and discuss big questions!</p>
+</div>
+</header>
+
+<main class="wrap">
+<nav>
+<button class="tab active" data-tab="learn">Vocabulary</button>
+<button class="tab" data-tab="match">Match</button>
+<button class="tab" data-tab="type">Type it</button>
+<button class="tab" data-tab="quiz">Multiple choice</button>
+<button class="tab" data-tab="speak">Speaking</button>
+</nav>
+
+<section id="learn" class="panel active">
+<p class="intro">Browse the vocabulary first. Then practise it in different ways.</p>
+<div id="vocabulary"></div>
+</section>
+
+<section id="match" class="panel">
+<div class="card">
+<h2>1. Match the expressions</h2>
+<p class="small">Choose an English expression and match it with its Czech meaning.</p>
+<div class="pill" id="matchScore">0 / 10</div>
+<div class="progress"><span id="matchProgress"></span></div>
+<div class="matchgrid">
+<div class="choices" id="matchLeft"></div>
+<div class="choices" id="matchRight"></div>
+</div>
+<p class="feedback" id="matchFeedback"></p>
+<button class="secondary" id="newMatch">New set</button>
+<button class="secondary" id="resetMatch">Reset</button>
+</div>
+</section>
+
+<section id="type" class="panel">
+<div class="card">
+<h2>2. Type the English expression</h2>
+<p class="small">Translate the Czech prompt into English.</p>
+<div class="pill" id="typeCount">Question 1</div>
+<p class="question" id="typePrompt"></p>
+<input class="answer" id="typeAnswer" placeholder="Type your answer...">
+<div class="row">
+<button class="primary" id="checkType">Check answer</button>
+<button class="secondary" id="nextType">Next</button>
+<span id="typeScore">Score: 0</span>
+</div>
+<p class="feedback" id="typeFeedback"></p>
+</div>
+</section>
+
+<section id="quiz" class="panel">
+<div class="card">
+<h2>3. Multiple choice</h2>
+<p class="small">Choose the best answer.</p>
+<div class="row">
+<span class="pill" id="quizCount">Question 1</span>
+<span class="spacer"></span>
+<span id="quizScore">Score: 0 / 0</span>
+</div>
+<p class="question" id="quizQuestion"></p>
+<div class="choices" id="quizOptions"></div>
+<p class="feedback" id="quizFeedback"></p>
+<button class="primary" id="nextQuiz">Next question</button>
+</div>
+</section>
+
+<section id="speak" class="panel">
+<div class="card">
+<h2>4. Discussion time</h2>
+<p class="intro">Work in pairs or small groups. Give reasons, examples and ask follow-up questions.</p>
+<div class="note">
+<strong>Useful language:</strong>
+In my opinion... / I believe that... / It depends on... /
+One reason is... / I see your point, but... / For example...
+</div>
+<div id="prompts"></div>
+</div>
+</section>
+</main>
+
+<script>
+const groups = [
+["Family Structure & Roles",[
+["Nuclear family","nukleární / užší rodina (rodiče a děti)"],
+["Extended family","širší rodina"],
+["Breadwinner","živitel rodiny"],
+["Cohabit","žít spolu bez manželství"],
+["Offspring / descendants","potomci / potomstvo"],
+["Ancestors / forebears","předci"],
+["Foster care","pěstounská péče"],
+["Estranged","odcizený"]]],
+["Dynamics & Adjectives",[
+["Close-knit / tight-knit","soudržný / úzce spjatý"],
+["Dysfunctional","nefunkční / dysfunkční"],
+["Sibling rivalry","sourozenecká rivalita"],
+["Generation gap","generační propast / rozdíl"],
+["Overprotective","přehnaně ochranitelský"],
+["Unconditional love","bezpodmínečná láska"],
+["Mutual respect","vzájemný respekt"],
+["Upbringing","výchova"]]],
+["Idioms & Collocations",[
+["See eye to eye","shodnout se / mít stejný názor"],
+["Spitting image","jako by z oka vypadl"],
+["Black sheep (of the family)","černá ovce rodiny"],
+["Run in the family","být v rodině / dědit se"],
+["Tie the knot","vzít se"]]],
+["Relationships & Romance",[
+["Ask someone out","pozvat někoho na rande"],
+["Fall for someone","zamilovat se do někoho"],
+["Hit it off","okamžitě si padnout do noty"],
+["Settle down","usadit se / založit rodinu"],
+["Drift apart","postupně se odcizit"],
+["Break up / split up","rozejít se"],
+["Cheat on someone","být někomu nevěrný"],
+["Lead someone on","dávat někomu falešné naděje"]]],
+["Family Life & Upbringing",[
+["Bring someone up","vychovat někoho"],
+["Grow up","vyrůstat / dospět"],
+["Take after someone","být po někom"],
+["Look up to someone","vzhlížet k někomu / obdivovat"],
+["Look after someone","starat se o někoho"],
+["Tell someone off","vynadat / pokárat někoho"],
+["Move out","odstěhovat se z domova"]]],
+["Conflicts & Reconciliation",[
+["Get along / get on (with)","vycházet s někým"],
+["Fall out (with someone)","pohádat se / rozhádat se"],
+["Make up (with someone)","usmířit se"],
+["Put up with someone/something","snášet / tolerovat"],
+["Stand by someone","stát při někom / podporovat"],
+["Let someone down","zklamat někoho"],
+["Patch things up","urovnat spor / dát věci do pořádku"]]]
+];
+
+const all = groups.flatMap(g =>
+  g[1].map(x => ({en:x[0],cz:x[1],cat:g[0]}))
+);
+
+const $ = id => document.getElementById(id);
+const shuffle = a => [...a].sort(() => Math.random()-.5);
+const norm = s => s.toLowerCase().trim()
+  .replace(/[.,!?]/g,"").replace(/\s+/g," ");
+
+document.querySelectorAll(".tab").forEach(button => {
+  button.onclick = () => {
+    document.querySelectorAll(".tab").forEach(b =>
+      b.classList.toggle("active",b===button));
+    document.querySelectorAll(".panel").forEach(p =>
+      p.classList.toggle("active",p.id===button.dataset.tab));
+  };
+});
+
+// VOCABULARY
+$("vocabulary").innerHTML = groups.map(([name,items]) => `
+<div class="category">
+<h3>${name}</h3>
+<div class="grid">
+${items.map(([en,cz]) => `
+<div class="vocab"><strong>${en}</strong><span>${cz}</span></div>
+`).join("")}
+</div></div>`).join("");
+
+// MATCHING
+let matchSet=[], selected=null, matched=new Set();
+
+function newMatch() {
+  matchSet=shuffle(all).slice(0,10);
+  selected=null;
+  matched=new Set();
+  $("matchFeedback").textContent="";
+  renderMatch();
+}
+
+function renderMatch() {
+  $("matchLeft").innerHTML=matchSet.map((x,i)=>`
+<button class="choice ${matched.has(i)?"correct":""}
+${selected===i?"selected":""}" data-i="${i}"
+${matched.has(i)?"disabled":""}>${x.en}</button>`).join("");
+
+  const rights=shuffle(matchSet.map((x,i)=>({cz:x.cz,i})));
+
+  $("matchRight").innerHTML=rights.map(x=>`
+<button class="choice ${matched.has(x.i)?"correct":""}"
+data-i="${x.i}" ${matched.has(x.i)?"disabled":""}>${x.cz}</button>`).join("");
+
+  $("matchScore").textContent=`${matched.size} / 10`;
+  $("matchProgress").style.width=(matched.size*10)+"%";
+
+  $("matchLeft").querySelectorAll("button").forEach(b=>{
+    b.onclick=()=>{selected=+b.dataset.i;renderMatch()};
+  });
+
+  $("matchRight").querySelectorAll("button").forEach(b=>{
+    b.onclick=()=>{
+      if(selected===null){
+        $("matchFeedback").textContent="First choose an English expression.";
+        return;
+      }
+      let i=+b.dataset.i;
+      if(i===selected){
+        matched.add(i);
+        selected=null;
+        $("matchFeedback").textContent="Correct!";
+        $("matchFeedback").className="feedback good";
+        renderMatch();
+        if(matched.size===10)
+          $("matchFeedback").textContent="Excellent! All pairs matched!";
+      } else {
+        $("matchFeedback").textContent="Not quite. Try another meaning.";
+        $("matchFeedback").className="feedback bad";
+      }
+    };
+  });
+}
+$("newMatch").onclick=newMatch;
+$("resetMatch").onclick=newMatch;
+newMatch();
+
+// TYPE THE ANSWER
+let typeItem,typeNum=0,typePoints=0,typeDone=false;
+
+function nextType(){
+  typeItem=all[Math.floor(Math.random()*all.length)];
+  typeNum++;
+  typeDone=false;
+  $("typeCount").textContent="Question "+typeNum;
+  $("typePrompt").textContent=typeItem.cz;
+  $("typeAnswer").value="";
+  $("typeFeedback").textContent="";
+  $("typeFeedback").className="feedback";
+}
+
+function checkType(){
+  if(typeDone)return;
+  let val=norm($("typeAnswer").value);
+  let answers=typeItem.en.split(" / ").map(norm);
+  let ok=answers.some(a=>val===a)||val===norm(typeItem.en);
+
+  if(ok){
+    typePoints++;
+    $("typeFeedback").textContent="Correct! "+typeItem.en;
+    $("typeFeedback").className="feedback good";
+  } else {
+    $("typeFeedback").textContent="Suggested answer: "+typeItem.en;
+    $("typeFeedback").className="feedback bad";
+  }
+  typeDone=true;
+  $("typeScore").textContent="Score: "+typePoints;
+}
+$("checkType").onclick=checkType;
+$("nextType").onclick=nextType;
+$("typeAnswer").addEventListener("keydown",e=>{
+  if(e.key==="Enter")checkType();
+});
+nextType();
+
+// MULTIPLE CHOICE
+const quizData=[
+["If two people see eye to eye, they...",["have the same opinion","look exactly alike","argue all the time"],0],
+["Your breadwinner is the person who...",["looks after the children","earns money to support the family","is the oldest relative"],1],
+["If you fall out with your sister, you...",["become closer","have an argument","move in together"],1],
+["Which expression means to admire someone?",["look up to","look after","tell off"],0],
+["If a couple tie the knot, they...",["get married","break up","move house"],0],
+["Sibling rivalry is...",["competition between siblings","a generation gap","respect between relatives"],0],
+["If you stand by someone, you...",["criticise them","support them","avoid them"],1],
+["Which phrase means gradually becoming less close?",["hit it off","drift apart","make up"],1],
+["If someone is overprotective, they...",["give too much protection","are emotionally distant","always agree"],0],
+["It runs in the family means...",["the family travels","a trait is shared by family members","the family moves away"],1],
+["If you bring someone up, you...",["raise them as a child","invite them on a date","argue with them"],0],
+["Which phrase means tolerate someone or something?",["let someone down","put up with","patch things up"],1],
+["If two people hit it off, they...",["immediately like each other","get married","stop speaking"],0],
+["An estranged relative is someone...",["you are very close to","from whom you are emotionally distant","who lives next door"],1],
+["If you make up after an argument, you...",["reconcile","move out","start an argument"],0]
+];
+
+let qi=0,qscore=0,qanswered=false,qorder=[];
+
+function loadQuiz(){
+  qorder=shuffle(quizData);
+  qi=0;qscore=0;
+  showQuiz();
+}
+
+function showQuiz(){
+  qanswered=false;
+  let q=qorder[qi%qorder.length];
+  $("quizCount").textContent=`Question ${qi+1} / ${qorder.length}`;
+  $("quizQuestion").textContent=q[0];
+  $("quizOptions").innerHTML=q[1].map((s,i)=>`
+  <button class="choice" data-i="${i}">${s}</button>`).join("");
+  $("quizFeedback").textContent="";
+  $("quizFeedback").className="feedback";
+  $("quizScore").textContent=`Score: ${qscore} / ${qi}`;
+
+  $("quizOptions").querySelectorAll("button").forEach(b=>{
+    b.onclick=()=>{
+      if(qanswered)return;
+      qanswered=true;
+      let n=+b.dataset.i;
+      [...$("quizOptions").children].forEach((el,j)=>{
+        if(j===q[2])el.classList.add("correct");
+        else if(j===n)el.classList.add("wrong");
+        el.disabled=true;
+      });
+      if(n===q[2]){
+        qscore++;
+        $("quizFeedback").textContent="Correct — well done!";
+        $("quizFeedback").className="feedback good";
+      } else {
+        $("quizFeedback").textContent="Correct answer: "+q[1][q[2]];
+        $("quizFeedback").className="feedback bad";
+      }
+      $("quizScore").textContent=`Score: ${qscore} / ${qi+1}`;
+    };
+  });
+}
+
+$("nextQuiz").onclick=()=>{
+  qi++;
+  if(qi>=qorder.length){
+    alert(`Round finished! Your score: ${qscore} / ${qorder.length}`);
+    loadQuiz();
+  } else showQuiz();
+};
+loadQuiz();
+
+// SPEAKING QUESTIONS
+const questions=[
+"Who do you think has the most power in the family? Why?",
+"How close are you to your extended family?",
+"What do you think of people who get married and decide not to have children?",
+"What do you think is the most important thing for a happy family?",
+"How do you think family life is changing in our country? Is this change good or bad?",
+"Is spanking or hitting a good way to discipline children? Why or why not? What are some non-violent alternatives?",
+"What values did your parents or carers pass on to you?",
+"What values would you like to pass on to children in your care?",
+"Can a family be close-knit even if its members disagree?",
+"Do you think the generation gap is bigger today than in the past?",
+"Should adult children live with their parents or move out?",
+"What makes someone a good role model in a family?",
+"Is it more important to be honest or to protect someone's feelings?",
+"Can people choose their family, or is family only about relatives?"
+];
+
+$("prompts").innerHTML=questions.map((q,i)=>`
+<div class="prompt">
+<p>${i+1}. ${q}</p>
+<textarea placeholder="Optional notes and useful vocabulary..."></textarea>
+</div>`).join("");
+</script>
+</body>
+</html>
